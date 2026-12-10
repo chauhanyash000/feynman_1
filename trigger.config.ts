@@ -1,16 +1,23 @@
 import { defineConfig } from "@trigger.dev/sdk";
-import { pythonExtension } from "@trigger.dev/python/extension";
+import { syncEnvVars } from "@trigger.dev/build/extensions/core";
 
 export default defineConfig({
-  project: "YOUR_TRIGGER_PROJECT_REF",
+  // Set TRIGGER_PROJECT_REF in .env (looks like proj_xxxxxxxx), from the Trigger.dev dashboard.
+  project: process.env.TRIGGER_PROJECT_REF ?? "",
+  dirs: ["./src/trigger"],
   runtime: "node",
+  maxDuration: 600,
   build: {
     extensions: [
-      pythonExtension({
-        scripts: ["./python/**/*.py"],
-        requirementsFile: "./requirements.txt",
-        devPythonBinaryPath: ".venv/bin/python",
-      }),
+      // Copies these from .env into the Trigger.dev environment at deploy time.
+      syncEnvVars(async () =>
+        Object.entries({
+          APP_PUBLIC_URL: process.env.APP_PUBLIC_URL,
+          INGEST_SECRET: process.env.INGEST_SECRET,
+        })
+          .filter((e): e is [string, string] => Boolean(e[1]))
+          .map(([name, value]) => ({ name, value }))
+      ),
     ],
   },
 });

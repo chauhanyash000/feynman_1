@@ -1,24 +1,8 @@
-# dependencies
-node_modules/
-__pycache__/
-*.pyc
-.venv/
-
-# secrets
+node_modules
+.next
+.trigger
+data
 .env
-.env.*
-!.env.example
-
-# build output
-.next/
-out/
-.trigger/
-dist/
-
-# local data
-*.db
-*.sqlite
-
-# misc
-.DS_Store
-*.log
+.env.local
+next-env.d.ts
+*.tsbuildinfo

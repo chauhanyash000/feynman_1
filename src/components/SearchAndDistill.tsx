@@ -34,10 +34,17 @@ function LiveDistillProgress({
   const { run } = useRealtimeRun(runId, { accessToken });
 
   const stage =
-    (run?.metadata?.stage as string) ?? "Waking up CrewAI Feynman agents...";
+    (run?.metadata?.stage as string) ?? "Waking up the Feynman agents...";
   const progress = (run?.metadata?.progress as number) ?? 15;
   const isComplete = run?.status === "COMPLETED";
-  const isFailed = run?.status === "FAILED" || run?.status === "CRASHED";
+  const isFailed = [
+    "FAILED",
+    "CRASHED",
+    "SYSTEM_FAILURE",
+    "TIMED_OUT",
+    "CANCELED",
+    "EXPIRED",
+  ].includes(run?.status ?? "");
 
   useEffect(() => {
     if (isComplete) {
@@ -55,7 +62,7 @@ function LiveDistillProgress({
         <Dialog.Content className="gd-card fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 p-6">
           <div className="flex items-start justify-between gap-4">
             <span className="rounded-full border-2 border-zinc-900 bg-yellow-300 px-3 py-1 text-xs font-extrabold uppercase">
-              CrewAI Agent Working
+              Agent Working
             </span>
             <button onClick={onClose} className="rounded-lg p-1 hover:bg-zinc-100">
               <X className="h-4 w-4" />
@@ -84,7 +91,7 @@ function LiveDistillProgress({
 
           <div className="mt-5 rounded-xl border-2 border-dashed border-zinc-300 bg-amber-50/70 p-3.5 text-xs font-medium text-zinc-600">
             Pipeline: <strong>Deconstructor</strong> → <strong>Feynman Storyteller</strong> →{" "}
-            <strong>Jargon Critic</strong> (via Trigger.dev)
+            <strong>Jargon Critic</strong> (Trigger.dev + exe.dev LLM)
           </div>
         </Dialog.Content>
       </Dialog.Portal>
@@ -97,6 +104,7 @@ export function SearchAndDistill() {
   const [query, setQuery] = useState("");
   const [papers, setPapers] = useState<SearchPaper[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [activeRun, setActiveRun] = useState<{
     runId: string;
     accessToken: string;
@@ -108,10 +116,21 @@ export function SearchAndDistill() {
     e.preventDefault();
     if (!query.trim()) return;
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch(`/api/papers/search?q=${encodeURIComponent(query)}`);
       const data = await res.json();
+      if (!res.ok) {
+        setError(
+          res.status === 429
+            ? "Semantic Scholar is rate limiting requests. Try again in a moment."
+            : data.error ?? "Search failed."
+        );
+        return;
+      }
       setPapers(data.papers ?? []);
+    } catch {
+      setError("Search failed. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -154,7 +173,7 @@ export function SearchAndDistill() {
         </h1>
 
         <p className="mt-3 max-w-2xl text-base font-medium text-zinc-800 sm:text-lg">
-          Powered by Semantic Scholar and a 3-agent CrewAI pipeline that strips away jargon,
+          Powered by Semantic Scholar and a 3-agent pipeline on Trigger.dev and exe.dev that strips away jargon,
           builds a concrete mental model, and quizzes your understanding.
         </p>
 
@@ -177,6 +196,12 @@ export function SearchAndDistill() {
           </button>
         </form>
       </div>
+
+      {error && (
+        <p className="mt-4 rounded-xl border-2 border-zinc-900 bg-rose-200 px-4 py-3 text-sm font-bold text-zinc-900">
+          {error}
+        </p>
+      )}
 
       {/* Semantic Scholar Search Results */}
       {papers.length > 0 && (

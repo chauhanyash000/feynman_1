@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             <div className="flex items-center gap-3 text-xs font-bold">
               <span className="hidden rounded-full border-2 border-zinc-900 bg-emerald-200 px-3 py-1 sm:inline-block">
-                CrewAI + Feynman Method
+                Trigger.dev + exe.dev
               </span>
               <Link
                 href="/#feed"
