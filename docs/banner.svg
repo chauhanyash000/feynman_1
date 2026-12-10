@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Feynman Lens banner">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7D774"/>
+      <stop offset="0.5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#9A7B1C"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E5173F"/>
+      <stop offset="1" stop-color="#9B0D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="#0A0A0A"/>
+  <rect x="0" y="0" width="1200" height="10" fill="url(#gold)"/>
+  <rect x="0" y="310" width="1200" height="10" fill="url(#red)"/>
+  <rect x="24" y="30" width="1152" height="260" rx="18" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="2 8" opacity="0.6"/>
+
+  <!-- Logo tile -->
+  <rect x="90" y="95" width="130" height="130" rx="26" fill="url(#gold)" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="100" y="105" width="130" height="130" rx="26" fill="none" stroke="#C8102E" stroke-width="4"/>
+  <text x="155" y="190" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#0A0A0A">F</text>
+
+  <!-- Title -->
+  <text x="270" y="170" font-family="'Helvetica Neue', Arial, sans-serif" font-size="82" font-weight="800" fill="#FFFFFF">feynman<tspan fill="#D4AF37">.lens</tspan></text>
+  <text x="274" y="214" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#E5173F" letter-spacing="3">DENSE RESEARCH, EXPLAINED SIMPLY</text>
+  <text x="274" y="252" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#FFFFFF" opacity="0.8">Semantic Scholar  ·  CrewAI  ·  Trigger.dev  ·  Next.js</text>
+</svg>
