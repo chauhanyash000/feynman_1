@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #fffdf7;
+  --ink: #18181b;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Signature growth.design crisp comic-card shadow */
+.gd-card {
+  background: #ffffff;
+  border: 2px solid #18181b;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px #18181b;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.gd-card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #18181b;
+}
+
+.gd-btn {
+  border: 2px solid #18181b;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #18181b;
+  font-weight: 700;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.gd-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #18181b;
+}
+
+.gd-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #18181b;
+}
